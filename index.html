@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soundwave – Music Player</title>
+  <meta name="description" content="A premium music player with playlist, autoplay, progress bar, and volume control." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== LEFT PANEL: Playlist ===== -->
+    <aside class="playlist-panel" id="playlistPanel">
+      <div class="panel-header">
+        <h2 class="panel-title">My Playlist</h2>
+        <span class="track-count" id="trackCount">0 tracks</span>
+      </div>
+      <ul class="playlist" id="playlist" role="listbox" aria-label="Song playlist"></ul>
+    </aside>
+
+    <!-- ===== RIGHT PANEL: Player ===== -->
+    <main class="player-panel">
+
+      <!-- Album Art -->
+      <div class="album-wrap">
+        <div class="album-art" id="albumArt">
+          <div class="vinyl-overlay"></div>
+          <span class="album-icon" id="albumIcon">🎵</span>
+        </div>
+        <div class="album-glow" id="albumGlow"></div>
+      </div>
+
+      <!-- Song Info -->
+      <div class="song-info">
+        <h1 class="song-title" id="songTitle">Select a Track</h1>
+        <p class="song-artist" id="songArtist">— Artist —</p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-section">
+        <span class="time-label" id="currentTime">0:00</span>
+        <div class="progress-container" id="progressContainer" role="slider" aria-label="Song progress" tabindex="0">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+            <div class="progress-thumb" id="progressThumb"></div>
+          </div>
+        </div>
+        <span class="time-label" id="totalDuration">0:00</span>
+      </div>
+
+      <!-- Main Controls -->
+      <div class="controls">
+        <button class="ctrl-btn secondary" id="shuffleBtn" title="Shuffle" aria-label="Shuffle">
+          <svg viewBox="0 0 24 24"><path d="M17 4l4 4-4 4"/><path d="M3 8h18"/><path d="M17 16l4 4-4 4"/><path d="M3 20h4c3.333 0 5-1.333 8-4 3-2.667 4.667-4 8-4"/></svg>
+        </button>
+        <button class="ctrl-btn primary" id="prevBtn" title="Previous" aria-label="Previous track">
+          <svg viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+        </button>
+        <button class="ctrl-btn play-btn" id="playPauseBtn" title="Play / Pause" aria-label="Play or pause">
+          <svg class="icon-play" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <svg class="icon-pause hidden" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button class="ctrl-btn primary" id="nextBtn" title="Next" aria-label="Next track">
+          <svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+        </button>
+        <button class="ctrl-btn secondary" id="repeatBtn" title="Repeat" aria-label="Repeat">
+          <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </button>
+      </div>
+
+      <!-- Volume Control -->
+      <div class="volume-section">
+        <button class="vol-btn" id="muteBtn" title="Mute / Unmute" aria-label="Mute">
+          <svg class="icon-vol" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <svg class="icon-mute hidden" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <div class="volume-container" id="volumeContainer" role="slider" aria-label="Volume" tabindex="0">
+          <div class="volume-track">
+            <div class="volume-fill" id="volumeFill"></div>
+            <div class="volume-thumb" id="volumeThumb"></div>
+          </div>
+        </div>
+        <span class="vol-label" id="volLabel">80%</span>
+      </div>
+
+      <!-- Autoplay Toggle -->
+      <div class="autoplay-row">
+        <label class="toggle-label" for="autoplayToggle">
+          <span>Autoplay</span>
+          <div class="toggle-wrap">
+            <input type="checkbox" id="autoplayToggle" checked />
+            <span class="toggle-track"></span>
+          </div>
+        </label>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Hidden Audio Element -->
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
